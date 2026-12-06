@@ -1,0 +1,192 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#d85f82">
+  <title>MamaCare | Pregnancy Support</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    :root { --bg:#fff7f9; --card:#fff; --text:#292329; --muted:#777; --primary:#d85f82; --primary-dark:#ae3f62; --soft:#ffe5ed; --border:#eadce1; --danger:#d62828; }
+    body.dark { --bg:#151318; --card:#211e23; --text:#f8f4f6; --muted:#b9b2b6; --soft:#38262e; --border:#443c42; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--bg); color:var(--text); transition:background .3s,color .3s; }
+    nav { position:sticky; top:0; z-index:10; background:var(--primary); color:white; padding:14px 6%; display:flex; align-items:center; justify-content:space-between; gap:15px; box-shadow:0 3px 15px #0002; }
+    .logo { font-size:22px; font-weight:bold; white-space:nowrap; }
+    .nav-links,.nav-actions { display:flex; align-items:center; gap:12px; }
+    .nav-links a { color:white; text-decoration:none; font-size:14px; }
+    .nav-links a:hover { text-decoration:underline; }
+    .nav-actions button,.nav-actions select { border:0; padding:9px 11px; border-radius:20px; cursor:pointer; background:white; color:var(--primary-dark); font-weight:bold; }
+    .hero { padding:65px 6%; background:linear-gradient(135deg,var(--soft),var(--bg)); }
+    .hero-content { max-width:1100px; margin:auto; display:grid; grid-template-columns:1.4fr .8fr; gap:40px; align-items:center; }
+    .hero h1 { color:var(--primary-dark); font-size:clamp(34px,5vw,58px); margin-bottom:15px; }
+    .hero p { max-width:650px; color:var(--muted); line-height:1.7; margin-bottom:25px; }
+    .hero-buttons { display:flex; flex-wrap:wrap; gap:12px; }
+    .primary-btn,.secondary-btn,.emergency-btn { border:0; padding:13px 19px; border-radius:12px; cursor:pointer; font-weight:bold; }
+    .primary-btn { background:var(--primary); color:white; }
+    .secondary-btn { background:var(--card); color:var(--primary-dark); border:1px solid var(--border); }
+    .emergency-btn { background:var(--danger); color:white; }
+    .hero-card,.card,.tracker,.appointment-box { background:var(--card); border:1px solid var(--border); border-radius:22px; box-shadow:0 5px 18px #0001; }
+    .hero-card { padding:28px; text-align:center; }
+    .hero-icon { font-size:70px; margin-bottom:10px; }
+    .hero-card h3,.card h3 { color:var(--primary); margin-bottom:8px; }
+    .hero-card p,.card p { color:var(--muted); line-height:1.6; }
+    .container { width:90%; max-width:1100px; margin:45px auto; }
+    .section-title { text-align:center; color:var(--primary-dark); margin-bottom:25px; font-size:28px; }
+    .section-text { text-align:center; color:var(--muted); margin:-12px auto 25px; max-width:700px; }
+    .dashboard { display:grid; grid-template-columns:repeat(4,1fr); gap:15px; }
+    .stat { background:var(--card); border:1px solid var(--border); padding:20px; border-radius:18px; }
+    .stat-icon { font-size:28px; margin-bottom:8px; }
+    .stat strong { display:block; font-size:24px; color:var(--primary); }
+    .stat span { color:var(--muted); font-size:13px; }
+    .features { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .card { padding:25px; }
+    .card-icon { font-size:35px; margin-bottom:12px; }
+    .card button,.save-btn { margin-top:18px; background:var(--primary); color:white; border:0; padding:11px 16px; border-radius:10px; cursor:pointer; font-weight:bold; }
+    .tracker,.appointment-box { padding:25px; }
+    .tracker-grid { display:grid; grid-template-columns:1fr 1fr; gap:25px; align-items:center; }
+    .input-group,.form-group { display:flex; flex-direction:column; gap:8px; }
+    .input-group label,.form-group label { font-weight:bold; color:var(--primary-dark); }
+    .input-group input,.form-group input { padding:13px; border-radius:10px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-size:16px; }
+    .progress-container { margin-top:20px; }
+    .progress-bar { width:100%; height:16px; background:var(--soft); border-radius:20px; overflow:hidden; }
+    .progress-fill { height:100%; width:0; background:var(--primary); transition:width .5s; }
+    .progress-info { display:flex; justify-content:space-between; margin-top:8px; color:var(--muted); font-size:13px; }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:17px; }
+    .form-group.full { grid-column:1/-1; }
+    .reminders { margin-top:30px; }
+    .reminder { display:flex; justify-content:space-between; align-items:center; gap:15px; padding:15px; margin-top:12px; background:var(--soft); border-left:5px solid var(--primary); border-radius:12px; }
+    .reminder h4 { color:var(--primary-dark); margin-bottom:5px; }
+    .reminder p { color:var(--muted); }
+    .delete-btn { border:0; background:var(--danger); color:white; padding:9px 12px; border-radius:8px; cursor:pointer; }
+    .checkout-grid { display:grid; grid-template-columns:1fr 1fr; gap:25px; align-items:start; }
+    .checkout-form,.checkout-result { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:22px; }
+    .checkout-form { display:flex; flex-direction:column; gap:16px; }
+    .checkout-form label { font-weight:bold; color:var(--primary-dark); }
+    .checkout-form input[type="number"] { padding:13px; border-radius:10px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-size:16px; }
+    .membership-option { display:flex; align-items:center; gap:10px; color:var(--text) !important; }
+    .membership-option input { accent-color:var(--primary); width:18px; height:18px; }
+    .checkout-result h3 { color:var(--primary); margin-bottom:12px; }
+    .checkout-result p { display:flex; justify-content:space-between; gap:15px; padding:9px 0; color:var(--muted); border-bottom:1px solid var(--border); }
+    .checkout-result p.total { color:var(--primary-dark); font-size:18px; font-weight:bold; border:0; }
+    .checkout-note { margin-top:15px; color:var(--muted); font-size:13px; line-height:1.6; }
+    .about { background:var(--soft); border-radius:25px; padding:40px; text-align:center; }
+    .about h2 { color:var(--primary-dark); margin-bottom:15px; }
+    .about p { color:var(--muted); line-height:1.7; max-width:800px; margin:auto; }
+    footer { margin-top:60px; background:var(--primary-dark); color:white; padding:30px 20px; text-align:center; line-height:1.8; }
+    .chat-button { position:fixed; right:20px; bottom:20px; z-index:20; width:62px; height:62px; border-radius:50%; border:0; background:var(--primary); color:white; font-size:25px; cursor:pointer; box-shadow:0 5px 20px #0004; }
+    .chat-box { display:none; position:fixed; right:20px; bottom:95px; width:340px; max-width:calc(100% - 30px); background:var(--card); border:1px solid var(--border); border-radius:18px; overflow:hidden; z-index:20; box-shadow:0 10px 35px #0005; }
+    .chat-box.open { display:block; }
+    .chat-header { padding:16px; background:var(--primary); color:white; display:flex; justify-content:space-between; align-items:center; }
+    .chat-header button { background:none; border:0; color:white; font-size:18px; cursor:pointer; }
+    .chat-messages { height:270px; overflow-y:auto; padding:15px; }
+    .message { background:var(--soft); padding:10px; border-radius:12px; margin-bottom:10px; line-height:1.5; font-size:14px; }
+    .message.user { background:var(--primary); color:white; margin-left:25px; }
+    .chat-input { display:flex; border-top:1px solid var(--border); }
+    .chat-input input { flex:1; min-width:0; border:0; outline:0; padding:14px; background:var(--card); color:var(--text); font-size:15px; }
+    .chat-input button { border:0; background:var(--primary); color:white; padding:0 16px; cursor:pointer; }
+    button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible { outline:3px solid #7141a5; outline-offset:2px; }
+    @media(max-width:850px) { nav { flex-wrap:wrap; justify-content:center; } .nav-links { order:3; width:100%; justify-content:center; flex-wrap:wrap; } .hero-content { grid-template-columns:1fr; text-align:center; } .hero p { margin-left:auto; margin-right:auto; } .hero-buttons { justify-content:center; } .dashboard { grid-template-columns:repeat(2,1fr); } .features { grid-template-columns:1fr; } }
+    @media(max-width:850px) { .checkout-grid { grid-template-columns:1fr; } }
+    @media(max-width:600px) { nav { padding:13px; } .logo { width:100%; text-align:center; } .nav-links { gap:8px; } .nav-links a { font-size:13px; } .hero { padding:45px 20px; } .hero h1 { font-size:35px; } .tracker-grid,.form-grid { grid-template-columns:1fr; } .form-group.full { grid-column:auto; } .reminder { align-items:flex-start; flex-direction:column; } .about { padding:28px 20px; } .chat-box { right:15px; bottom:90px; width:calc(100% - 30px); } }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none !important; } }
+  </style>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <nav aria-label="Main navigation">
+    <div class="logo">🤰 MamaCare</div>
+    <div class="nav-links">
+      <a href="#home">🏠 Home</a><a href="#features">💗 Features</a><a href="#tracker">📊 Tracker</a><a href="#appointments">📅 Appointments</a><a href="#checkout">🛍️ Checkout</a><a href="#about">ℹ️ About</a>
+    </div>
+    <div class="nav-actions">
+      <select id="language" aria-label="Language"><option value="en">🇬🇧 EN</option><option value="fil">🇵🇭 FIL</option></select>
+      <button id="themeBtn" type="button" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="home"><div class="hero-content">
+      <div>
+        <h1 data-en="Your Pregnancy, Our Care 💗" data-fil="Ang Iyong Pagbubuntis, Aming Suporta 💗">Your Pregnancy, Our Care 💗</h1>
+        <p data-en="MamaCare is a simple pregnancy support companion that helps expecting mothers keep track of important information, appointments, and helpful reminders." data-fil="Ang MamaCare ay isang simpleng pregnancy support companion na tumutulong sa mga magiging ina sa kanilang impormasyon, appointment, at mahahalagang paalala.">MamaCare is a simple pregnancy support companion that helps expecting mothers keep track of important information, appointments, and helpful reminders.</p>
+        <div class="hero-buttons">
+          <button class="primary-btn" id="bookAppointment">📅 <span data-en="Book Appointment" data-fil="Mag-set ng Appointment">Book Appointment</span></button>
+          <button class="emergency-btn" id="emergencyBtn">🚨 <span data-en="Emergency" data-fil="Emergency">Emergency</span></button>
+        </div>
+      </div>
+      <div class="hero-card"><div class="hero-icon">🤰</div><h3 data-en="You're not alone." data-fil="Hindi ka nag-iisa.">You're not alone.</h3><p data-en="Stay informed, organized, and connected." data-fil="Manatiling may alam, organisado, at konektado.">Stay informed, organized, and connected.</p></div>
+    </div></section>
+
+    <section class="container" aria-labelledby="dashboardTitle">
+      <h2 class="section-title" id="dashboardTitle" data-en="📊 MamaCare Dashboard" data-fil="📊 MamaCare Dashboard">📊 MamaCare Dashboard</h2>
+      <div class="dashboard">
+        <div class="stat"><div class="stat-icon">🤰</div><strong id="weekDisplay">--</strong><span data-en="Pregnancy Week" data-fil="Linggo ng Pagbubuntis">Pregnancy Week</span></div>
+        <div class="stat"><div class="stat-icon">📅</div><strong id="appointmentCount">0</strong><span data-en="Saved Appointments" data-fil="Naka-save na Appointment">Saved Appointments</span></div>
+        <div class="stat"><div class="stat-icon">💗</div><strong>24/7</strong><span data-en="Support Access" data-fil="Access sa Support">Support Access</span></div>
+        <div class="stat"><div class="stat-icon">🌙</div><strong id="modeDisplay">Light</strong><span data-en="Display Mode" data-fil="Display Mode">Display Mode</span></div>
+      </div>
+    </section>
+
+    <section class="container" id="features"><h2 class="section-title" data-en="🌸 Helpful Features" data-fil="🌸 Mga Helpful Feature">🌸 Helpful Features</h2>
+      <div class="features">
+        <article class="card"><div class="card-icon">🥗</div><h3 data-en="Pregnancy Tips" data-fil="Mga Tip sa Pagbubuntis">Pregnancy Tips</h3><p data-en="Simple reminders about hydration, healthy food, rest, and prenatal care." data-fil="Mga simpleng paalala tungkol sa tubig, masustansyang pagkain, pahinga, at prenatal care.">Simple reminders about hydration, healthy food, rest, and prenatal care.</p><button id="tipBtn">💡 <span data-en="View Tip" data-fil="Tingnan ang Tip">View Tip</span></button></article>
+        <article class="card"><div class="card-icon">🩺</div><h3 data-en="Health Guide" data-fil="Health Guide">Health Guide</h3><p data-en="Read general pregnancy health reminders and learn when professional help may be needed." data-fil="Basahin ang general pregnancy health reminders at alamin kung kailan kailangan ang professional help.">Read general pregnancy health reminders and learn when professional help may be needed.</p><button id="healthBtn">📖 <span data-en="Open Guide" data-fil="Buksan ang Guide">Open Guide</span></button></article>
+        <article class="card"><div class="card-icon">💬</div><h3>MamaCare Chat</h3><p data-en="Ask our built-in assistant about general pregnancy support." data-fil="Magtanong sa built-in assistant tungkol sa general pregnancy support.">Ask our built-in assistant about general pregnancy support.</p><button id="openChatCard">💬 <span data-en="Open Chat" data-fil="Buksan ang Chat">Open Chat</span></button></article>
+      </div>
+    </section>
+
+    <section class="container" id="tracker"><h2 class="section-title" data-en="🤰 Pregnancy Week Tracker" data-fil="🤰 Pregnancy Week Tracker">🤰 Pregnancy Week Tracker</h2>
+      <p class="section-text" data-en="Enter your expected due date to estimate your current pregnancy week." data-fil="Ilagay ang iyong expected due date upang matantya ang kasalukuyang pregnancy week.">Enter your expected due date to estimate your current pregnancy week.</p>
+      <div class="tracker"><div class="tracker-grid">
+        <div class="input-group"><label for="dueDate" data-en="Expected Due Date" data-fil="Expected Due Date">Expected Due Date</label><input type="date" id="dueDate"></div>
+        <div><h3 id="trackerResult" aria-live="polite">Enter your due date</h3><p id="trackerMessage" style="color:var(--muted);margin-top:8px;">Your pregnancy information will appear here.</p></div>
+      </div><div class="progress-container"><div class="progress-bar" role="progressbar" aria-label="Pregnancy progress" aria-valuemin="0" aria-valuemax="40" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div><div class="progress-info"><span>Week 1</span><span>Week 40</span></div></div></div>
+    </section>
+
+    <section class="container" id="appointments"><h2 class="section-title" data-en="📅 Appointment Calendar" data-fil="📅 Appointment Calendar">📅 Appointment Calendar</h2>
+      <p class="section-text" data-en="Save your prenatal appointments so you can easily keep track of them." data-fil="I-save ang iyong prenatal appointments para madaling masubaybayan ang mga ito.">Save your prenatal appointments so you can easily keep track of them.</p>
+      <div class="appointment-box"><form id="appointmentForm"><div class="form-grid">
+        <div class="form-group"><label for="appointmentDate" data-en="📅 Date" data-fil="📅 Petsa">📅 Date</label><input type="date" id="appointmentDate" required></div>
+        <div class="form-group"><label for="appointmentTime" data-en="⏰ Time" data-fil="⏰ Oras">⏰ Time</label><input type="time" id="appointmentTime" required></div>
+        <div class="form-group full"><label for="appointmentTitle" data-en="📝 Appointment Name" data-fil="📝 Pangalan ng Appointment">📝 Appointment Name</label><input type="text" id="appointmentTitle" maxlength="100" placeholder="Example: Prenatal Check-up" required></div>
+      </div><button class="save-btn" type="submit">💾 <span data-en="Save Appointment" data-fil="I-save ang Appointment">Save Appointment</span></button></form>
+      <div class="reminders"><h3 data-en="🔔 Saved Reminders" data-fil="🔔 Mga Naka-save na Paalala">🔔 Saved Reminders</h3><div id="appointmentList" aria-live="polite"></div></div></div>
+    </section>
+
+    <section class="container" id="checkout" aria-labelledby="checkoutTitle">
+      <h2 class="section-title" id="checkoutTitle" data-en="🛍️ Shipping &amp; Discount Checker" data-fil="🛍️ Shipping at Discount Checker">🛍️ Shipping &amp; Discount Checker</h2>
+      <p class="section-text" data-en="Try the checkout control-flow demo: shipping and discounts update from the order total and membership status." data-fil="Subukan ang checkout demo: nagbabago ang shipping at discount batay sa total ng order at membership status.">Try the checkout control-flow demo: shipping and discounts update from the order total and membership status.</p>
+      <div class="checkout-grid">
+        <form class="checkout-form" id="checkoutForm">
+          <div class="form-group"><label for="orderTotal" data-en="Order total (₱)" data-fil="Kabuuang order (₱)">Order total (₱)</label><input id="orderTotal" type="number" min="0" step="0.01" value="2500" required></div>
+          <label class="membership-option"><input id="premiumMember" type="checkbox" checked><span data-en="Premium member" data-fil="Premium member">Premium member</span></label>
+          <button class="primary-btn" type="submit" data-en="Calculate checkout" data-fil="Kalkulahin ang checkout">Calculate checkout</button>
+        </form>
+        <div class="checkout-result" aria-live="polite" aria-atomic="true">
+          <h3 data-en="Order summary" data-fil="Buod ng order">Order summary</h3>
+          <p><span data-en="Subtotal" data-fil="Subtotal">Subtotal</span><strong id="checkoutSubtotal">₱2,500.00</strong></p>
+          <p><span data-en="Discount" data-fil="Discount">Discount</span><strong id="checkoutDiscount">−₱375.00 (15%)</strong></p>
+          <p><span data-en="Shipping" data-fil="Shipping">Shipping</span><strong id="checkoutShipping">Free</strong></p>
+          <p class="total"><span data-en="Total due" data-fil="Kabuuang babayaran">Total due</span><strong id="checkoutTotal">₱2,125.00</strong></p>
+          <p class="checkout-note" data-en="Demo rules: shipping is free on orders of ₱2,000 or more; otherwise it costs ₱150. Premium members get 15% off orders of ₱2,000 or more, or 10% off smaller orders. Non-members get 5% off orders of ₱3,000 or more. These are sample values for the activity." data-fil="Mga tuntunin ng demo: libre ang shipping sa order na ₱2,000 pataas; ₱150 naman kung mas mababa. May 15% discount ang premium members sa order na ₱2,000 pataas, o 10% sa mas mababang order. May 5% discount ang hindi miyembro sa order na ₱3,000 pataas. Mga halimbawang halaga lamang ito.">Demo rules: shipping is free on orders of ₱2,000 or more; otherwise it costs ₱150. Premium members get 15% off orders of ₱2,000 or more, or 10% off smaller orders. Non-members get 5% off orders of ₱3,000 or more. These are sample values for the activity.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="about"><div class="about"><h2 data-en="💗 About MamaCare" data-fil="💗 Tungkol sa MamaCare">💗 About MamaCare</h2>
+      <p data-en="MamaCare is a student-created ICT prototype designed to support expecting mothers through reminders, pregnancy information, appointment organization, and an interactive support assistant." data-fil="Ang MamaCare ay isang student-created ICT prototype na ginawa upang suportahan ang mga magiging ina gamit ang reminders, pregnancy information, appointment organization, at interactive support assistant.">MamaCare is a student-created ICT prototype designed to support expecting mothers through reminders, pregnancy information, appointment organization, and an interactive support assistant.</p><br>
+      <p data-en="Important: MamaCare provides general educational information and is not a replacement for a qualified doctor, midwife, or emergency service." data-fil="Mahalaga: Ang MamaCare ay nagbibigay lamang ng general educational information at hindi kapalit ng doktor, midwife, o emergency service.">Important: MamaCare provides general educational information and is not a replacement for a qualified doctor, midwife, or emergency service.</p>
+    </div></section>
+  </main>
+
+  <footer><strong>MamaCare 💗</strong><br><span data-en="A caring companion for your pregnancy journey." data-fil="Kasama mo sa iyong paglalakbay sa pagbubuntis.">A caring companion for your pregnancy journey.</span></footer>
+
+  <button class="chat-button" id="chatButton" type="button" aria-label="Open MamaCare chat" aria-expanded="false">💬</button>
+  <section class="chat-box" id="chatBox" aria-label="MamaCare assistant chat" aria-hidden="true">
+    <div class="chat-header"><span>💗 MamaCare Assistant</span><button id="closeChat" type="button" aria-label="Close chat">✕</button></div>
+    <div class="chat-messages" id="chatMessages" aria-live="polite"><div class="message" data-en="Hello! I can share general pregnancy support. What would you like to know?" data-fil="Kumusta! Makakapagbahagi ako ng pangkalahatang suporta tungkol sa pagbubuntis. Ano ang gusto mong malaman?">Hello! I can share general pregnancy support. What would you like to know?</div></div>
+    <form class="chat-input" id="chatForm"><input id="chatInput" type="text" maxlength="300" placeholder="Type a message…" aria-label="Your message" required><button type="submit" aria-label="Send message">➤</button></form>
+  </section>
+</body>
+</html>
